@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probation Registry</title>
+<style>
+:root {
+    --primary-color: #f28b82; /* light red */
+    --secondary-color: #fdd663; /* yellow */
+    --accent-color: #aecbfa; /* fading blue */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--accent-color) url('your-background.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+header {
+    background-color: var(--primary-color);
+    padding: 10px;
+    text-align: center;
+    color: white;
+}
+main {
+    padding: 20px;
+}
+section {
+    background-color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 8px;
+}
+button {
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+nav {
+    background-color: var(--secondary-color);
+    padding: 10px;
+    display: flex;
+    justify-content: space-around;
+}
+nav a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>Probation Registry</h1>
+</header>
+<nav>
+    <a href="#stationSignup">Station Signup</a>
+    <a href="#officerSignup">Officer Signup</a>
+    <a href="#reportSection">Reports</a>
+    <a href="#messages">Messages</a>
+    <a href="#videoMeetings">Video Meetings</a>
+</nav>
+<main>
+    <section id="stationSignup">
+        <h2>Probation Station Signup</h2>
+        <form>
+            <input type="text" placeholder="Station Name" required><br><br>
+            <input type="text" placeholder="Location" required><br><br>
+            <button type="submit">Register Station</button>
+        </form>
+    </section>
+
+    <section id="officerSignup">
+        <h2>Probation Officer Signup</h2>
+        <form>
+            <input type="text" placeholder="Full Name" required><br><br>
+            <input type="email" placeholder="Email" required><br><br>
+            <button type="submit">Register Officer</button>
+        </form>
+    </section>
+
+    <section id="reportSection">
+        <h2>Upload Report</h2>
+        <input type="file" id="reportUpload" accept="application/pdf">
+        <button id="submitReport">Submit</button>
+        <div id="reportList"></div>
+    </section>
+
+    <section id="messages">
+        <h2>Messaging Board</h2>
+        <textarea placeholder="Write your message here..." rows="4" cols="50"></textarea><br><br>
+        <button>Send Message</button>
+    </section>
+
+    <section id="videoMeetings">
+        <h2>Video Meetings</h2>
+        <iframe src="https://meet.jit.si/ProbationRegistryMeet" width="100%" height="400" allow="camera; microphone; fullscreen" style="border:none;"></iframe>
+    </section>
+</main>
+<script>
+// Simple report upload list
+const reportList = document.getElementById('reportList');
+document.getElementById('submitReport').addEventListener('click', () => {
+    const fileInput = document.getElementById('reportUpload');
+    const file = fileInput.files[0];
+    if (!file) {
+        alert('Please select a PDF report.');
+        return;
+    }
+    if (file.type !== 'application/pdf') {
+        alert('Only PDF reports are allowed.');
+        return;
+    }
+    const reportItem = document.createElement('p');
+    reportItem.textContent = file.name + ' - Submitted';
+    reportList.appendChild(reportItem);
+});
+</script>
+</body>
+</html>
+
